@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Meta Tags -->
+    <title>Restaurant Aux Sources de la Meuse | Cuisine Française Traditionnelle à Val-de-Meuse</title>
+    <meta name="description" content="Découvrez le restaurant Aux Sources de la Meuse à Val-de-Meuse. Une cuisine française authentique et généreuse, des spécialités au Langres et un accueil chaleureux.">
+    <meta name="keywords" content="Aux Sources de la Meuse, restaurant Val-de-Meuse, cuisine française, spécialités Langres, restaurant Haute-Marne, fait maison, terroir français">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.auxsourcesdelameuse.fr/">
+    <meta property="og:title" content="Restaurant Aux Sources de la Meuse | Cuisine Traditionnelle">
+    <meta property="og:description" content="Une cuisine généreuse, des produits soigneusement sélectionnés et le plaisir de vous accueillir au cœur de Val-de-Meuse.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Styles -->
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --primary-bg: #FAF8F5; /* Ivoire / Crème */
+            --surface-bg: #FFFFFF;
+            --forest-green: #1B3B2B; /* Vert profond */
+            --forest-green-light: #244D39;
+            --warm-wood: #8C6239; /* Brun chaud */
+            --accent-gold: #D4AF37; /* Doré discret */
+            --text-dark: #222222; /* Noir doux */
+            --text-muted: #555555;
+            --border-color: #EAE5DC;
+            --shadow-sm: 0 2px 8px rgba(27, 59, 43, 0.04);
+            --shadow-md: 0 10px 30px rgba(27, 59, 43, 0.08);
+            --font-title: 'Cormorant Garamond', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        /* Reusable Components & Buttons */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--forest-green);
+            color: var(--primary-bg);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--forest-green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(27, 59, 43, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--forest-green);
+            border: 1.5px solid var(--forest-green);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(27, 59, 43, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background-color: var(--warm-wood);
+            color: white;
+        }
+
+        .btn-gold:hover {
+            background-color: #734f2d;
+            transform: translateY(-2px);
+        }
+
+        .section-title-wrapper {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 12px auto 0 auto;
+        }
+
+        /* Scroll Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: transparent;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        .header.scrolled {
+            background-color: var(--surface-bg);
+            padding: 12px 0;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo .top {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--forest-green);
+        }
+
+        .logo .bottom {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--warm-wood);
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--forest-green);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--forest-green);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background: linear-gradient(rgba(250, 248, 245, 0.88), rgba(250, 248, 245, 0.95)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            margin-bottom: 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--forest-green);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 36px;
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 24px;
+            padding: 16px 24px;
+            background-color: var(--surface-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trust-val {
+            font-weight: 700;
+            color: var(--forest-green);
+            font-size: 1.1rem;
+        }
+
+        .trust-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-img-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background-color: var(--forest-green);
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            max-width: 240px;
+        }
+
+        .hero-img-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        /* 3. Introduction Section */
+        .intro {
+            padding: 100px 0;
+            background-color: var(--surface-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .intro-text-block {
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            text-align: center;
+        }
+
+        .intro-quote {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--forest-green);
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .value-card {
+            background-color: var(--primary-bg);
+            padding: 40px 32px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-gold);
+        }
+
+        .value-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 24px;
+            color: var(--warm-wood);
+        }
+
+        .value-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        /* 4. Specialties Section */
+        .specialties {
+            padding: 100px 0;
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 50px;
+        }
+
+        /* Responsive variation for grid layout with 5 items */
+        .specialties-grid > :nth-child(4),
+        .specialties-grid > :nth-child(5) {
+            grid-column: span 1;
+        }
+
+        .spec-card {
+            background-color: var(--surface-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .spec-img-box {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .spec-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .spec-card:hover .spec-img {
+            transform: scale(1.05);
+        }
+
+        .spec-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .spec-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .spec-content p {
+            font-size: 0.95rem;
+        }
+
+        .center-action {
+            text-align: center;
+        }
+
+        /* 5. Menu / Carte Section */
+        .carte {
+            padding: 100px 0;
+            background-color: var(--surface-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .carte-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .carte-category {
+            margin-bottom: 24px;
+        }
+
+        .category-title {
+            font-size: 2.2rem;
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--warm-wood);
+        }
+
+        .menu-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .menu-item-name {
+            font-family: var(--font-title);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--forest-green);
+        }
+
+        .menu-item-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted var(--border-color);
+            margin: 0 12px;
+            position: relative;
+            top: -4px;
+        }
+
+        .menu-item-badge {
+            font-size: 0.8rem;
+            font-family: var(--font-body);
+            background-color: rgba(140, 98, 57, 0.1);
+            color: var(--warm-wood);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .carte-notice {
+            text-align: center;
+            max-width: 600px;
+            margin: 40px auto;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding: 16px;
+            background-color: var(--primary-bg);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        /* 6. Reviews Section */
+        .reviews {
+            padding: 100px 0;
+        }
+
+        .reviews-summary {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .rating-big {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            line-height: 1;
+        }
+
+        .stars-row {
+            display: flex;
+            gap: 4px;
+            color: var(--accent-gold);
+            margin: 8px 0;
+        }
+
+        .stars-row svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .reviews-count {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .review-card {
+            background-color: var(--surface-bg);
+            padding: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .review-text::before {
+            content: "«";
+            font-size: 3rem;
+            font-family: var(--font-title);
+            color: rgba(212, 175, 55, 0.2);
+            position: absolute;
+            top: -20px;
+            left: -15px;
+        }
+
+        .review-stars {
+            color: var(--accent-gold);
+            display: flex;
+            gap: 2px;
+            margin-bottom: 12px;
+        }
+
+        .review-stars svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .review-author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 7. Experience / Ambience Section */
+        .experience {
+            position: relative;
+            padding: 140px 0;
+            background: linear-gradient(rgba(27, 59, 43, 0.85), rgba(27, 59, 43, 0.9)), url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+        }
+
+        .experience h2 {
+            color: var(--primary-bg);
+        }
+
+        .experience .section-title::after {
+            background-color: var(--accent-gold);
+        }
+
+        .exp-content {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .exp-text {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 48px;
+            font-family: var(--font-body);
+            line-height: 1.7;
+        }
+
+        .exp-badges {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .exp-badge-item {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+
+        .exp-badge-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-gold);
+        }
+
+        .exp-badge-icon {
+            width: 36px;
+            height: 36px;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .exp-badge-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* 8. Practical Info Section */
+        .info {
+            padding: 100px 0;
+            background-color: var(--surface-bg);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .info-card {
+            background-color: var(--primary-bg);
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--forest-green);
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-top: 4px;
+        }
+
+        .info-card p {
+            font-size: 1rem;
+            white-space: pre-line;
+        }
+
+        .info-map-side {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            height: 100%;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 320px;
+            background-color: #f0ede6;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(27, 59, 43, 0.1), rgba(27, 59, 43, 0.3)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80') center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .map-actions .btn {
+            flex: 1;
+        }
+
+        /* 9. Final CTA Section */
+        .cta-final {
+            padding: 100px 0;
+            background-color: var(--primary-bg);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-box {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-box h2 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-box p {
+            font-size: 1.15rem;
+            margin-bottom: 36px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* 10. Footer */
+        .footer {
+            background-color: var(--forest-green);
+            color: white;
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand .logo .top {
+            color: var(--primary-bg);
+        }
+
+        .footer-brand .logo .bottom {
+            color: var(--accent-gold);
+        }
+
+        .footer-address {
+            margin-top: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: normal;
+            line-height: 1.6;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 48px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-gold);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: white;
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--forest-green);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--warm-wood);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Responsive Design Media Queries */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.5rem; }
+            .section-title { font-size: 2.6rem; }
+            .values-grid, .specialties-grid, .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .specialties-grid > :nth-child(4), .specialties-grid > :nth-child(5) {
+                grid-column: auto;
+            }
+            .carte-layout, .info-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .exp-badges {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burger { display: block; }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: var(--surface-bg);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 1000;
+            }
+
+            .nav-menu.open {
+                right: 0;
+            }
+
+            .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            .burger.open span:nth-child(2) { opacity: 0; }
+            .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+            .header-cta { display: none; } /* Hide raw button on header for mobile */
+
+            .hero { padding-top: 120px; min-height: auto; padding-bottom: 60px;}
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero-title { font-size: 2.8rem; }
+            .hero-img { height: 380px; }
+
+            .values-grid, .specialties-grid, .reviews-grid, .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-top { flex-direction: column; gap: 32px; }
+            .footer-nav { flex-direction: column; gap: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2.3rem; }
+            .section-title { font-size: 2.1rem; }
+            .hero-buttons, .cta-buttons, .map-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-buttons .btn, .cta-buttons .btn, .map-actions .btn {
+                width: 100%;
+            }
+            .trust-badge {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                width: 100%;
+            }
+            .exp-badges {
+                grid-template-columns: 1fr;
+            }
+            .menu-item-header {
+                flex-direction: column;
+            }
+            .menu-item-dots {
+                display: none;
+            }
+        }
+    </style>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Aux Sources de la Meuse",
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Avenue de la République",
+        "addressLocality": "Val-de-Meuse",
+        "postalCode": "52140",
+        "addressCountry": "FR"
+      },
+      "telephone": "+33325889578",
+      "priceRange": "20€-30€",
+      "servesCuisine": "French",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.4",
+        "reviewCount": "586"
+      },
+      "publicAccess": true
+    }
+    </script>
+</head>
+<body>
+
+    <!-- 1. Header / Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#accueil" class="logo" aria-label="Accueil Aux Sources de la Meuse">
+                <span class="top">AUX SOURCES</span>
+                <span class="bottom">DE LA MEUSE</span>
+            </a>
+            
+            <nav role="navigation">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                    <li><a href="#cuisine" class="nav-link">Notre cuisine</a></li>
+                    <li><a href="#carte" class="nav-link">La carte</a></li>
+                    <li><a href="#avis" class="nav-link">Avis</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <!-- Element helper for mobile menu view -->
+                    <li class="mobile-only" style="display:none; width: 100%; padding: 0 20px;">
+                        <a href="tel:0325889578" class="btn btn-primary" style="width:100%;">Appeler pour réserver</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="tel:0325889578" class="btn btn-primary header-cta">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    03 25 88 95 78
+                </a>
+                <button class="burger" id="burger-menu" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title">Le goût de la cuisine française, au cœur de Val-de-Meuse</h1>
+                    <p class="hero-subtitle">Une cuisine généreuse, des produits soigneusement sélectionnés et le plaisir simple de vous accueillir à notre table.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#carte" class="btn btn-primary">Voir la carte</a>
+                        <a href="tel:0325889578" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Nous appeler
+                        </a>
+                    </div>
+
+                    <div class="trust-badge">
+                        <div class="trust-item">
+                            <span class="trust-val" style="color:var(--warm-wood)">★ 4,4 / 5</span>
+                            <span class="trust-label">586 avis Google</span>
+                        </div>
+                        <div class="trust-item" style="border-left: 1px solid var(--border-color); padding-left: 24px;">
+                            <span class="trust-val">20 – 30 €</span>
+                            <span class="trust-label">Prix moyen par pers.</span>
+                        </div>
+                        <div class="trust-item" style="border-left: 1px solid var(--border-color); padding-left: 24px;">
+                            <span class="trust-val">Sur place</span>
+                            <span class="trust-label">Service traditionnel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Plat traditionnel de viande savoureuse, cuisine française authentique" class="hero-img" loading="eager">
+                    <div class="hero-img-card">
+                        <p>Une étape gourmande et conviviale sur votre route.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Introduction Section -->
+    <section class="intro reveal" id="cuisine">
+        <div class="container">
+            <div class="intro-text-block">
+                <div class="section-title-wrapper">
+                    <h2 class="section-title">Une cuisine qui se partage</h2>
+                </div>
+                <p class="intro-quote">« Aux Sources de la Meuse, nous aimons les repas qui prennent le temps. Une cuisine généreuse, des assiettes préparées avec soin et une ambiance conviviale pour profiter pleinement du moment. »</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <h3>Cuisine généreuse</h3>
+                    <p>Des assiettes gourmandes et des recettes traditionnelles qui font la part belle au goût et à la satiété.</p>
+                </div>
+                <div class="value-card">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <h3>Saveurs du terroir</h3>
+                    <p>Découvrez notamment nos spécialités autour du fromage de Langres et une cuisine inspirée de notre belle région.</p>
+                </div>
+                <div class="value-card">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <h3>Accueil convivial</h3>
+                    <p>Un service attentionné, amical et une atmosphère agréable pensée pour que chaque repas soit un moment de plaisir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Section Spécialités -->
+    <section class="specialties reveal">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title">Les incontournables de la maison</h2>
+                <p>Les plats plébiscités par nos habitués et les voyageurs de passage</p>
+            </div>
+
+            <div class="specialties-grid">
+                <!-- Plat 1 -->
+                <div class="spec-card">
+                    <div class="spec-img-box">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="Entrecôte poêlée juteuse" class="spec-img" loading="lazy">
+                    </div>
+                    <div class="spec-content">
+                        <h3>Entrecôte poêlée</h3>
+                        <p>Une pièce de viande généreuse et savoureuse, saisie à la perfection pour en préserver toute la tendreté.</p>
+                    </div>
+                </div>
+                <!-- Plat 2 -->
+                <div class="spec-card">
+                    <div class="spec-img-box">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Feuilleté traditionnel d'andouillette" class="spec-img" loading="lazy">
+                    </div>
+                    <div class="spec-content">
+                        <h3>Feuilleté d'andouillette au Langres</h3>
+                        <p>Une spécialité gourmande incontournable mariant le caractère de l'andouillette à l'onctuosité du fromage de Langres.</p>
+                    </div>
+                </div>
+                <!-- Plat 3 -->
+                <div class="spec-card">
+                    <div class="spec-img-box">
+                        <img src="https://images.unsplash.com/photo-1514944288352-fffac99f0bdf?auto=format&fit=crop&w=600&q=80" alt="Magret de canard rôti" class="spec-img" loading="lazy">
+                    </div>
+                    <div class="spec-content">
+                        <h3>Magret de canard</h3>
+                        <p>Une assiette généreuse à la cuisson maîtrisée, grandement appréciée par nos fins gourmets.</p>
+                    </div>
+                </div>
+                <!-- Plat 4 -->
+                <div class="spec-card">
+                    <div class="spec-img-box">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" alt="Pavé de saumon frais" class="spec-img" loading="lazy">
+                    </div>
+                    <div class="spec-content">
+                        <h3>Saumon</h3>
+                        <p>Une proposition marine raffinée et délicate, accompagnée de sa garniture de saison.</p>
+                    </div>
+                </div>
+                <!-- Plat 5 -->
+                <div class="spec-card">
+                    <div class="spec-img-box">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Moelleux au chocolat cœur coulant" class="spec-img" loading="lazy">
+                    </div>
+                    <div class="spec-content">
+                        <h3>Moelleux au chocolat</h3>
+                        <p>La touche sucrée indispensable pour terminer votre repas sur une note de pure gourmandise.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-action">
+                <a href="#carte" class="btn btn-secondary">Découvrir l'ensemble de notre carte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Section Carte / Menu -->
+    <section class="carte reveal" id="carte">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title">La Carte</h2>
+                <p>Une authenticité préservée à travers des propositions classiques et régionales</p>
+            </div>
+
+            <div class="carte-layout">
+                <!-- Entrées -->
+                <div class="carte-category">
+                    <h3 class="category-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        Pour débuter
+                    </h3>
+                    <div class="menu-items-list">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Feuilleté d'andouillette au Langres</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-badge">Spécialité</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Feuilleté d'andouillette traditionnel</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Crevettes flambées au whisky</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plats -->
+                <div class="carte-category">
+                    <h3 class="category-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                        Les Plats
+                    </h3>
+                    <div class="menu-items-list">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Ris de veau préparés maison</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-badge">Incontournable</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Entrecôte poêlée</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Magret de canard</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Saumon et sa garniture</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Escalope de dinde</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terroir & Accompagnements -->
+                <div class="carte-category">
+                    <h3 class="category-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Fromages & Spécialités
+                    </h3>
+                    <div class="menu-items-list">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Sauce onctueuse au Langres</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-badge">Local</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Suggestions de spécialités régionales</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts & Cafés -->
+                <div class="carte-category">
+                    <h3 class="category-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"/></svg>
+                        Desserts & Douceurs
+                    </h3>
+                    <div class="menu-items-list">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Moelleux au chocolat</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Gratin de framboise</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Coupe Dame Blanche</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Café traditionnel</span>
+                                <span class="menu-item-dots"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="carte-notice">La carte et les suggestions du moment peuvent évoluer régulièrement selon les arrivages, la saisonnalité des produits disponibles et les inspirations du chef.</p>
+
+            <div class="center-action">
+                <a href="tel:0325889578" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Appeler pour connaître les disponibilités
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Section Avis Clients -->
+    <section class="reviews reveal" id="avis">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title">Ils ont aimé leur expérience</h2>
+                <p>Découvrez les retours d'expérience partagés par nos clients</p>
+            </div>
+
+            <div class="reviews-summary">
+                <span class="rating-big">4,4 / 5</span>
+                <div class="stars-row">
+                    <!-- 5 SVG Stars -->
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24" style="fill: #EAE5DC;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <span class="reviews-count">Moyenne établie sur la base de 586 avis clients</span>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">Très bon restaurant. L'endroit est très propre, la décoration est sympa et le personnel très accueillant.</p>
+                    <span class="review-author">Client Google</span>
+                </div>
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">Très bon repas, un menu abordable et un personnel très agréable qui sait partager ses connaissances sur les spécialités locales.</p>
+                    <span class="review-author">Client Google</span>
+                </div>
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24" style="fill: #EAE5DC;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">Bon restaurant, parfait pour une pause. De plus, le service était amical.</p>
+                    <span class="review-author">Client Google</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Section Expérience / Ambiance -->
+    <section class="experience reveal">
+        <div class="container">
+            <div class="exp-content">
+                <div class="section-title-wrapper">
+                    <h2 class="section-title">Une pause gourmande au cœur de Val-de-Meuse</h2>
+                </div>
+                <p class="exp-text">« Que vous soyez de passage ou que vous habitiez dans la région, Aux Sources de la Meuse vous accueille pour partager un moment simple, chaleureux et gourmand autour d'une bonne table. »</p>
+                
+                <div class="exp-badges">
+                    <div class="exp-badge-item">
+                        <svg class="exp-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m3.6 9 16.8 6M3.6 15l16.8-6"/></svg>
+                        <div class="exp-badge-title">Cuisine française</div>
+                    </div>
+                    <div class="exp-badge-item">
+                        <svg class="exp-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <div class="exp-badge-title">Ambiance conviviale</div>
+                    </div>
+                    <div class="exp-badge-item">
+                        <svg class="exp-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <div class="exp-badge-title">Produits gourmands</div>
+                    </div>
+                    <div class="exp-badge-item">
+                        <svg class="exp-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                        <div class="exp-badge-title">Service chaleureux</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Section Informations Pratiques & Contact -->
+    <section class="info reveal" id="contact">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title">Informations Pratiques</h2>
+                <p>Tout ce qu'il faut savoir pour organiser votre venue</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-cards">
+                    <!-- Adresse -->
+                    <div class="info-card">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <h3>Adresse</h3>
+                        <p>1 Avenue de la République<br>52140 Val-de-Meuse<br>France</p>
+                    </div>
+                    <!-- Téléphone -->
+                    <div class="info-card">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <h3>Téléphone</h3>
+                        <p>03 25 88 95 78<br><span style="font-size:0.85rem; color:var(--warm-wood)">Appuyez pour appeler</span></p>
+                    </div>
+                    <!-- Prix Moyen -->
+                    <div class="info-card">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <h3>Budget Moyen</h3>
+                        <p>20 € à 30 €<br>par personne</p>
+                    </div>
+                    <!-- Type de Service -->
+                    <div class="info-card">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <h3>Services</h3>
+                        <p>Repas sur place<br><span style="color:#c0392b">Pas de livraison</span></p>
+                    </div>
+                </div>
+
+                <div class="info-map-side">
+                    <div class="map-placeholder">
+                        <div class="map-overlay">
+                            <a href="https://maps.google.com/?q=1+Avenue+de+la+Republique+52140+Val-de-Meuse+France" target="_blank" rel="noopener" class="btn btn-gold" style="box-shadow:var(--shadow-md);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 15 22 23 18 23 2 15 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="15" y1="6" x2="15" y2="22"/></svg>
+                                Ouvrir dans Google Maps
+                            </a>
+                        </div>
+                    </div>
+                    <div class="map-actions">
+                        <a href="tel:0325889578" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Appeler le restaurant
+                        </a>
+                        <a href="https://maps.google.com/?q=1+Avenue+de+la+Republique+52140+Val-de-Meuse+France" target="_blank" rel="noopener" class="btn btn-secondary">
+                            Calculer l'itinéraire
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Final CTA Section -->
+    <section class="cta-final reveal">
+        <div class="container">
+            <div class="cta-box">
+                <h2 style="font-family: var(--font-title);">Votre table vous attend</h2>
+                <p>Une envie de cuisine française traditionnelle et généreuse ? Faites une pause de goût et de convivialité chez Aux Sources de la Meuse.</p>
+                <div class="cta-buttons">
+                    <a href="tel:0325889578" class="btn btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        Appeler maintenant
+                    </a>
+                    <a href="https://maps.google.com/?q=1+Avenue+de+la+Republique+52140+Val-de-Meuse+France" target="_blank" rel="noopener" class="btn btn-secondary">
+                        Obtenir l'itinéraire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#accueil" class="logo">
+                        <span class="top">AUX SOURCES</span>
+                        <span class="bottom">DE LA MEUSE</span>
+                    </a>
+                    <address class="footer-address">
+                        1 Avenue de la République<br>
+                        52140 Val-de-Meuse, France<br>
+                        Tél : 03 25 88 95 78
+                    </address>
+                </div>
+
+                <div class="footer-nav">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul class="footer-links">
+                            <li><a href="#accueil" class="footer-link">Accueil</a></li>
+                            <li><a href="#cuisine" class="footer-link">Notre cuisine</a></li>
+                            <li><a href="#carte" class="footer-link">La carte</a></li>
+                            <li><a href="#avis" class="footer-link">Avis</a></li>
+                            <li><a href="#contact" class="footer-link">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Cadre &amp; Terroir</h4>
+                        <p style="color: rgba(255,255,255,0.6); max-width: 250px; font-size: 0.95rem;">Une adresse de choix pour vos repas de famille, entre amis, ou une étape salvatrice sur la route.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Aux Sources de la Meuse. Tous droits réservés.</span>
+                <span>Cuisine française &middot; Val-de-Meuse</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top trigger -->
+    <button class="back-to-top" id="backToTop" aria-label="Revenir en haut de la page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    </button>
+
+    <!-- JavaScript Interactive Functionalities -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Elements
+            const header = document.getElementById('header');
+            const burger = document.getElementById('burger-menu');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const backToTopBtn = document.getElementById('backToTop');
+            const sections = document.querySelectorAll('section[id]');
+
+            // 1. Sticky Header & Back to top visibility on scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+
+                highlightNavigation();
+                revealOnScroll();
+            });
+
+            // 2. Responsive Hamburger Menu Toggle
+            burger.addEventListener('click', () => {
+                const isOpen = navMenu.classList.contains('open');
+                navMenu.classList.toggle('open');
+                burger.classList.toggle('open');
+                burger.setAttribute('aria-expanded', !isOpen);
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    burger.classList.remove('open');
+                    burger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // 3. Smooth active section highlighter in Navigation
+            function highlightNavigation() {
+                let scrollY = window.pageYOffset;
+                
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 100;
+                    const sectionId = current.getAttribute('id');
+                    
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        document.querySelector('.nav-menu a[href*=' + sectionId + ']')?.classList.add('active');
+                    } else {
+                        document.querySelector('.nav-menu a[href*=' + sectionId + ']')?.classList.remove('active');
+                    }
+                });
+            }
+
+            // 4. Reveal elements gracefully on Scroll
+            const revealElements = document.querySelectorAll('.reveal');
+            function revealOnScroll() {
+                revealElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('active');
+                    }
+                });
+            }
+            // Trigger once initially to show elements already in view
+            revealOnScroll();
+
+            // 5. Back to top action
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
